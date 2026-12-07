@@ -1,0 +1,53 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><link rel="stylesheet" href="../brand.css"><link rel="stylesheet" href="video.css">
+<style>
+.hook{font-size:76px;text-align:center}
+.phone{position:relative;margin:60px auto 0;width:620px;height:1060px;border-radius:84px;background:#0b0b0b;border:var(--bw) solid var(--ink);
+  box-shadow:16px 16px 0 var(--signal);overflow:hidden;outline:14px solid #1d1d1d;outline-offset:-18px}
+.phone::before{content:'';position:absolute;top:30px;left:50%;width:170px;height:44px;margin-left:-85px;border-radius:30px;background:#000;z-index:3}
+.screen{position:absolute;inset:14px;border-radius:70px;background:radial-gradient(520px 520px at 50% 0%,rgba(255,77,31,.35),transparent 70%),linear-gradient(#262321,#121110);color:#fff}
+.time{position:absolute;top:110px;width:100%;text-align:center;font-family:var(--f-text);font-size:150px;font-weight:700;letter-spacing:-.05em}
+.date{position:absolute;top:88px;width:100%;text-align:center;font-size:28px;color:#cfcac0;font-weight:600}
+.notes{position:absolute;left:18px;right:18px;top:320px;display:flex;flex-direction:column;gap:14px}
+.note{display:flex;gap:18px;align-items:flex-start;padding:22px;border-radius:30px;background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.12)}
+.ic{flex:none;width:62px;height:62px;border-radius:16px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:30px}
+.wa{background:#25d366;color:#fff}.ig{background:linear-gradient(135deg,#f9a03f,#e1306c,#833ab4);color:#fff}.fm{background:var(--signal);color:var(--ink)}
+.nt{font-size:24px;line-height:1.3}.nt b{display:flex;justify-content:space-between;font-size:22px;color:#cfcac0;font-weight:700;margin-bottom:2px}
+.counter{position:absolute;right:44px;top:520px;z-index:4;padding:24px 30px;transform:rotate(4deg);text-align:center}
+.counter .h-l{font-size:84px;line-height:1}
+.counter .label{margin-top:6px}
+.cap{position:absolute;left:80px;bottom:330px;z-index:4}
+</style></head><body><div class="canvas"><div class="bar"><div class="label" style="display:flex;gap:12px;align-items:center"><span class="live"></span>Таргетированная реклама</div><div class="label" style="opacity:.6">Instagram · TikTok</div></div>
+<section class="scene" data-s="0" data-e="9.4" style="justify-content:flex-start">
+  <h1 class="h-l hook a up" style="--d:0s">Утро. Кофе.<br>А телефон <span class="mk" style="--m:.7s">не&nbsp;замолкает</span></h1>
+  <div class="phone a up" style="--d:.5s;animation-duration:.8s"><div class="screen">
+    <div class="date">понедельник</div><div class="time">09:41</div>
+    <div class="notes" id="notes"></div>
+  </div></div>
+</section>
+<div class="counter card a pop" id="cnt" style="--d:2.2s"><div class="h-l">+<span id="n">0</span></div><div class="label">заявок</div></div>
+<div class="cap label a fade" style="--d:1s;color:var(--muted)" id="cap">* инсценировка</div>
+<section class="scene dark" data-s="9.4" data-e="12.2">
+  <h1 class="h-xl a up" style="--d:9.4s;font-size:120px">Это не&nbsp;магия.</h1>
+  <h1 class="h-l a up" style="--d:10.0s;margin-top:40px;font-size:92px">Это <span class="mk" style="--m:10.5s;color:var(--ink)">таргет,</span> настроенный на&nbsp;заявки</h1>
+</section>
+<section class="scene" data-s="12.2" data-e="99">
+  <h1 class="h-xl a up" style="--d:12.2s;font-size:124px">Хотите такое <span class="mk" style="--m:12.7s">утро?</span></h1>
+  <p class="sub a up" style="--d:12.6s;margin-top:40px">Настроим рекламу в Instagram, Facebook и TikTok. <b style="color:var(--ink)">Первый разбор — бесплатно.</b></p>
+  <div class="a up" style="--d:13.1s;margin-top:60px"><div class="btn pulse" style="--d:13.5s;font-size:40px">Написать «ТАРГЕТ»<span class="arr">→</span></div></div>
+</section>
+<div class="progress"></div></div>
+<script>
+const N=[
+ ['wa','W','WhatsApp','Здравствуйте! Увидела рекламу — сколько стоит?'],
+ ['ig','◎','Instagram Direct','Можно записаться на эту неделю?'],
+ ['fm','✓','Лид-форма · Meta','Новая заявка: имя, телефон, услуга'],
+ ['wa','W','WhatsApp','Добрый день, предложение ещё актуально?'],
+ ['ig','◎','Instagram Direct','Подскажите адрес и цены 🙏'],
+ ['fm','✓','Лид-форма · TikTok','Новая заявка: перезвонить после 12:00'],
+];
+const box=document.getElementById('notes');
+N.slice().reverse().forEach((n,ri)=>{const i=N.length-1-ri;const e=document.createElement('div');e.className='note a drop';e.style.setProperty('--d',(2.2+i*1.05)+'s');
+ e.innerHTML='<div class="ic '+n[0]+'">'+n[1]+'</div><div class="nt"><b><span>'+n[2]+'</span><span>сейчас</span></b>'+n[3]+'</div>';box.appendChild(e);});
+const cnt=document.getElementById('cnt'),num=document.getElementById('n'),cap=document.getElementById('cap');
+window.onSeek=t=>{num.textContent=Math.max(0,Math.min(N.length,Math.floor((t-2.2)/1.05)+1));const v=t<9.4;cnt.style.display=v?'':'none';cap.style.display=v?'':'none';};
+window.DURATION=16</script><script src="video.js"></script></body></html>

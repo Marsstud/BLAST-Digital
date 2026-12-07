@@ -1,0 +1,49 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><link rel="stylesheet" href="../brand.css"><link rel="stylesheet" href="video.css">
+<style>
+.coin{position:absolute;top:-180px;font-family:var(--f-display);font-weight:900;color:var(--signal);opacity:0;animation:fall 2.4s linear var(--d) both}
+@keyframes fall{0%{opacity:0;transform:translateY(0) rotate(0)}10%{opacity:.85}100%{opacity:0;transform:translateY(2300px) rotate(300deg)}}
+.num{font-family:var(--f-display);font-weight:900;font-size:300px;line-height:.9;letter-spacing:-.06em;-webkit-text-stroke:6px var(--ink);color:transparent}
+.dark .num{-webkit-text-stroke-color:var(--signal)}
+h1{position:relative;z-index:2}
+.fix{margin-top:50px;padding:34px 38px}
+.fix .label{color:var(--signal)}
+.fix .t-l{margin-top:14px}
+.bad{font-size:36px;font-weight:600;color:var(--muted);margin-top:26px}
+</style></head><body><div class="canvas"><div class="bar"><div class="label" style="display:flex;gap:12px;align-items:center"><span class="live"></span>Таргетированная реклама</div><div class="label" style="opacity:.6">Instagram · TikTok</div></div>
+<section class="scene dark" data-s="0" data-e="2.8">
+  <div id="coins"></div>
+  <h1 class="h-xl a up" style="--d:.05s;font-size:124px">3 ошибки,</h1>
+  <h1 class="h-xl a up" style="--d:.35s;font-size:124px">которые</h1>
+  <h1 class="h-xl a up" style="--d:.65s;font-size:124px">сливают</h1>
+  <h1 class="h-xl a up" style="--d:.95s;font-size:124px">ваш <span class="mk" style="--m:1.4s;color:var(--ink)">бюджет</span></h1>
+</section>
+<section class="scene" data-s="2.8" data-e="5.8">
+  <div class="num a pop" style="--d:2.8s">01</div>
+  <h1 class="h-l a up" style="--d:3.0s;margin-top:20px">Кнопка «<span class="mk" style="--m:3.4s">Продвигать</span>»</h1>
+  <p class="bad a up" style="--d:3.3s">Алгоритм ищет лайки, а не покупателей.</p>
+  <div class="fix card-ink a up" style="--d:3.9s"><div class="label">Как надо</div><div class="t-l">Цель «заявки» + пиксель + свои аудитории</div></div>
+</section>
+<section class="scene" data-s="5.8" data-e="8.8">
+  <div class="num a pop" style="--d:5.8s">02</div>
+  <h1 class="h-l a up" style="--d:6.0s;margin-top:20px">Один креатив <span class="mk" style="--m:6.4s">на&nbsp;месяц</span></h1>
+  <p class="bad a up" style="--d:6.3s">Аудитория выгорает — заявка дорожает.</p>
+  <div class="fix card-ink a up" style="--d:6.9s"><div class="label">Как надо</div><div class="t-l">5–10 связок в тесте, лучшие масштабируем</div></div>
+</section>
+<section class="scene" data-s="8.8" data-e="11.8">
+  <div class="num a pop" style="--d:8.8s">03</div>
+  <h1 class="h-l a up" style="--d:9.0s;margin-top:20px">Нет <span class="mk" style="--m:9.4s">аналитики</span></h1>
+  <p class="bad a up" style="--d:9.3s">Непонятно, что окупается, а что нет.</p>
+  <div class="fix card-ink a up" style="--d:9.9s"><div class="label">Как надо</div><div class="t-l">Цена заявки и отчёт по каждому&nbsp;₸</div></div>
+</section>
+<section class="scene dark" data-s="11.8" data-e="99">
+  <p class="sub a up" style="--d:11.8s">Узнали свою рекламу?</p>
+  <h1 class="h-l a up" style="--d:12.0s;font-size:100px;margin-top:24px">Разберём ваш кабинет <span class="mk" style="--m:12.5s;color:var(--ink)">бесплатно</span></h1>
+  <p class="sub a up" style="--d:12.6s;margin-top:50px">Напишите в директ: <b>«ТАРГЕТ»</b></p>
+  <div class="a up" style="--d:13s;margin-top:50px"><div class="btn pulse" style="--d:13.4s;font-size:40px;box-shadow:12px 12px 0 var(--paper)">Получить разбор<span class="arr">→</span></div></div>
+</section>
+<div class="progress"></div></div>
+<script>
+const c=document.getElementById('coins');
+for(let i=0;i<16;i++){const e=document.createElement('div');e.className='coin';e.textContent='₸';
+  e.style.left=((i*137)%1000)+'px';e.style.fontSize=(70+(i*53)%100)+'px';e.style.setProperty('--d',(i*0.13)+'s');c.appendChild(e);}
+window.DURATION=15.5</script><script src="video.js"></script></body></html>

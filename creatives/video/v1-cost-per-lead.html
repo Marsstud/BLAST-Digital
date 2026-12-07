@@ -1,0 +1,37 @@
+<!DOCTYPE html><html lang="ru"><head><meta charset="utf-8"><link rel="stylesheet" href="../brand.css"><link rel="stylesheet" href="video.css">
+<style>
+.stop{font-family:var(--f-display);font-weight:900;font-size:260px;letter-spacing:-.05em;color:var(--signal);line-height:1}
+.strk{position:relative;display:inline-block;color:var(--muted)}
+.strk::after{content:'';position:absolute;left:-3%;right:-3%;top:50%;height:18px;background:var(--signal);transform-origin:left;animation:strike .35s ease-out 3.7s both}
+.steps{display:flex;flex-direction:column;gap:30px;margin-top:56px}
+.step{display:grid;grid-template-columns:96px 1fr;align-items:center;gap:30px;padding:26px 34px 26px 26px}
+.step .n{width:96px;height:96px;border-radius:20px;background:var(--ink);color:var(--signal);font-family:var(--f-data);font-weight:700;font-size:38px;display:flex;align-items:center;justify-content:center}
+.step .h-s{font-size:46px}
+.step .t-s{font-size:30px;margin-top:4px}
+</style></head><body><div class="canvas"><div class="bar"><div class="label" style="display:flex;gap:12px;align-items:center"><span class="live"></span>Таргетированная реклама</div><div class="label" style="opacity:.6">Instagram · TikTok</div></div>
+<section class="scene dark" data-s="0" data-e="2.6">
+  <div class="stop a pop" style="--d:0s;animation-duration:.4s">СТОП.</div>
+  <h1 class="h-l a up" style="--d:.5s;font-size:104px;margin-top:30px">Сколько стоит <span class="mk" style="--m:1.1s;color:var(--ink)">одна</span> ваша заявка?</h1>
+</section>
+<section class="scene" data-s="2.6" data-e="5.4">
+  <p class="sub a up" style="--d:2.6s">Если вы не знаете ответ —</p>
+  <h1 class="h-xl a up" style="--d:2.9s;margin-top:30px;font-size:128px">вы <span class="strk">тратите</span><br><span class="mk" style="--m:4.1s">сливаете</span><br>бюджет.</h1>
+</section>
+<section class="scene" data-s="5.4" data-e="10.6">
+  <div class="label a fade" style="--d:5.4s;color:var(--signal)">Как мы работаем</div>
+  <h1 class="h-l a up" style="--d:5.5s;font-size:92px;margin-top:20px">Таргет как <span class="mk" style="--m:6s">система</span></h1>
+  <div class="steps">
+    <div class="step card a left" style="--d:6.1s"><span class="n">01</span><div><div class="h-s">Стратегия</div><div class="t-s">аудитория, оффер, конкуренты</div></div></div>
+    <div class="step card a left" style="--d:6.9s"><span class="n">02</span><div><div class="h-s">Креативы</div><div class="t-s">хуки, связки, A/B-тесты</div></div></div>
+    <div class="step card a left" style="--d:7.7s"><span class="n">03</span><div><div class="h-s">Запуск</div><div class="t-s">Instagram · Facebook · TikTok</div></div></div>
+    <div class="step card-ink a left" style="--d:8.5s"><span class="n" style="background:var(--signal);color:var(--ink)">04</span><div><div class="h-s">Аналитика</div><div class="t-s" style="color:#b5b2aa">цена заявки в каждом отчёте</div></div></div>
+  </div>
+</section>
+<section class="scene dark" data-s="10.6" data-e="99">
+  <h1 class="h-l a up" style="--d:10.6s;font-size:100px">Считаем <span class="mk" style="--m:11.1s;color:var(--ink)">каждый&nbsp;₸</span> вашей рекламы</h1>
+  <p class="sub a up" style="--d:11.2s;margin-top:44px">Напишите в директ слово</p>
+  <div class="h-xl a pop" style="--d:11.6s;margin-top:10px">«<span class="mark">ТАРГЕТ</span>»</div>
+  <div class="a up" style="--d:12.2s;margin-top:60px"><div class="btn pulse" style="--d:12.6s;font-size:40px;box-shadow:12px 12px 0 var(--paper)">Бесплатный разбор<span class="arr">→</span></div></div>
+</section>
+<div class="progress"></div></div>
+<script>window.DURATION=15</script><script src="video.js"></script></body></html>
