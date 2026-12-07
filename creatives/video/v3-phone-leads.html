@@ -28,7 +28,7 @@
 <div class="cap label a fade" style="--d:1s;color:var(--muted)" id="cap">* инсценировка</div>
 <section class="scene dark" data-s="9.4" data-e="12.2">
   <h1 class="h-xl a up" style="--d:9.4s;font-size:120px">Это не&nbsp;магия.</h1>
-  <h1 class="h-l a up" style="--d:10.0s;margin-top:40px;font-size:92px">Это <span class="mk" style="--m:10.5s;color:var(--ink)">таргет,</span> настроенный на&nbsp;заявки</h1>
+  <h1 class="h-l a up" style="--d:10.0s;margin-top:40px;font-size:92px">Это <span class="mk" style="--m:10.5s">таргет,</span> настроенный на&nbsp;заявки</h1>
 </section>
 <section class="scene" data-s="12.2" data-e="99">
   <h1 class="h-xl a up" style="--d:12.2s;font-size:124px">Хотите такое <span class="mk" style="--m:12.7s">утро?</span></h1>
@@ -50,4 +50,4 @@ N.slice().reverse().forEach((n,ri)=>{const i=N.length-1-ri;const e=document.crea
  e.innerHTML='<div class="ic '+n[0]+'">'+n[1]+'</div><div class="nt"><b><span>'+n[2]+'</span><span>сейчас</span></b>'+n[3]+'</div>';box.appendChild(e);});
 const cnt=document.getElementById('cnt'),num=document.getElementById('n'),cap=document.getElementById('cap');
 window.onSeek=t=>{num.textContent=Math.max(0,Math.min(N.length,Math.floor((t-2.2)/1.05)+1));const v=t<9.4;cnt.style.display=v?'':'none';cap.style.display=v?'':'none';};
-window.DURATION=16</script><script src="video.js"></script></body></html>
+window.DURATION=16</script><script src="v3-phone-leads.timing.js"></script><script src="video.js"></script></body></html>
