@@ -1,0 +1,18 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../brand.css">
+<style>
+:root{--w:1080px;--h:1920px}
+.disc{position:absolute;left:50%;top:930px;width:860px;height:860px;margin:-430px 0 0 -430px;border-radius:50%;
+  background:var(--signal);border:5px solid var(--ink);box-shadow:16px 16px 0 var(--ink)}
+.ring{position:absolute;left:50%;top:930px;width:1060px;height:1060px;margin:-530px 0 0 -530px;border-radius:50%;border:4px dashed rgba(17,17,17,.25)}
+.word{position:absolute;left:-40px;right:-40px;top:1120px;text-align:center;font-family:var(--f-display);font-weight:900;font-size:250px;letter-spacing:-.05em;
+  color:transparent;-webkit-text-stroke:3px rgba(17,17,17,.14);text-transform:uppercase;white-space:nowrap}
+.floor{position:absolute;left:0;right:0;bottom:0;height:420px;background:linear-gradient(to bottom,transparent,rgba(17,17,17,.10))}
+</style></head>
+<body><div class="canvas">
+  <div class="ring"></div>
+  <div class="word">таргет</div>
+  <div class="disc"></div>
+  <div class="floor"></div>
+</div></body></html>
