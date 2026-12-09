@@ -3,6 +3,8 @@ python3 composite.py <src.mov> <alpha.mkv> <frames_dir> <out_video.mp4> <duratio
 bg.png + person (RGB from src, alpha from RVM matte, punch-in zooms) + overlay frames -> raw video (no audio).
 """
 import sys, subprocess, numpy as np, cv2, os
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from grade import grade
 
 src, alpha, fdir, out, dur = sys.argv[1:6]
 preview = [float(x) for x in sys.argv[6].split(',')] if len(sys.argv) > 6 else None
@@ -47,6 +49,7 @@ for i in idx:
     t = i / FPS
     rgb, a = frames[min(i, n_src - 1)]
     a = np.clip((a.astype(np.float32) / 255 - 0.08) / 0.92, 0, 1)
+    rgb = grade(rgb, a).astype(np.uint8)
     s = BASE * (1 + zoom_at(t))
     fy = 760
     # scale about bottom-centre, but drift toward the face when zoomed
