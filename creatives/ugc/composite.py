@@ -10,12 +10,17 @@ src, alpha, fdir, out, dur = sys.argv[1:6]
 preview = [float(x) for x in sys.argv[6].split(',')] if len(sys.argv) > 6 else None
 W, H, FPS = 1080, 1920, 30
 END = float(dur)
-BASE = 0.92                      # person scale, anchored bottom-centre
+BASE = float(os.environ.get('BASE', 0.92))   # person scale, anchored bottom-centre
+FOCUS = os.environ.get('FOCUS')               # source y of the face: zoom keeps it in place
 # punch-ins: (start, end, extra zoom, focus y in source px)
 # comic outline: orange stroke + ink keyline + soft orange glow
 ORANGE = np.float32([255, 77, 31]); INK = np.float32([17, 17, 17])
 R_OR, R_INK, GLOW = 13, 6, 0.55
 PUNCH = [(3.38, 3.90, 0.07, 760), (4.80, 5.46, 0.04, 760), (14.84, 15.44, 0.09, 760), (15.46, 99, 0.0, 760)]
+# env PUNCH='[[start,end,zoom,hard],...]' overrides; hard=1 jumps instantly (hides jump cuts)
+if os.environ.get('PUNCH'):
+    import json
+    PUNCH = [(a, b, k, 760, h) for a, b, k, h in json.loads(os.environ['PUNCH'])]
 
 def ease(x):
     x = min(max(x, 0.0), 1.0)
@@ -23,7 +28,10 @@ def ease(x):
 
 def zoom_at(t):
     z = 0.0
-    for a, b, k, _ in PUNCH:
+    for a, b, k, _, *hard in PUNCH:
+        if k and hard and hard[0]:
+            if a <= t < b: z = max(z, k)
+            continue
         if k and a - 0.12 <= t <= b + 0.25:
             z = max(z, k * ease((t - a + 0.12) / 0.12) * (1 - ease((t - b) / 0.25)))
     return z
@@ -59,6 +67,9 @@ for i in idx:
     # scale about bottom-centre, but drift toward the face when zoomed
     z = s / BASE - 1
     ty = H - H * s + (fy * s - fy) * 0 - z * 260
+    if FOCUS:
+        yf = float(FOCUS)
+        ty = (H - H * BASE + yf * BASE) - yf * s
     M = np.float32([[s, 0, W / 2 - W / 2 * s], [0, s, ty]])
     prgb = cv2.warpAffine(rgb, M, (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE).astype(np.float32)
     pa = cv2.warpAffine(a, M, (W, H), flags=cv2.INTER_LINEAR, borderValue=0)
