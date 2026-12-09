@@ -12,6 +12,9 @@ W, H, FPS = 1080, 1920, 30
 END = float(dur)
 BASE = 0.92                      # person scale, anchored bottom-centre
 # punch-ins: (start, end, extra zoom, focus y in source px)
+# comic outline: orange stroke + ink keyline + soft orange glow
+ORANGE = np.float32([255, 77, 31]); INK = np.float32([17, 17, 17])
+R_OR, R_INK, GLOW = 13, 6, 0.55
 PUNCH = [(3.38, 3.90, 0.07, 760), (4.80, 5.46, 0.04, 760), (14.84, 15.44, 0.09, 760), (15.46, 99, 0.0, 760)]
 
 def ease(x):
@@ -44,6 +47,7 @@ if not preview:
     enc = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-",
                             "-c:v", "libx264", "-preset", "slow", "-crf", "12", "-pix_fmt", "yuv420p", out], stdin=subprocess.PIPE)
 
+prev_ms = None
 idx = [round(t * FPS) for t in preview] if preview else range(total)
 for i in idx:
     t = i / FPS
@@ -60,8 +64,22 @@ for i in idx:
     pa = cv2.warpAffine(a, M, (W, H), flags=cv2.INTER_LINEAR, borderValue=0)
     # keep body attached to the bottom edge when zoomed in
     pa[int(H * 0.97):, :] = np.maximum(pa[int(H * 0.97):, :], 0)
-    sh = cv2.GaussianBlur(np.roll(np.roll(pa, 16, 0), 16, 1), (0, 0), 7)
+    # smooth the matte (spatially + over time) so the outline does not crawl
+    ms = cv2.GaussianBlur(pa, (0, 0), 2.5)
+    ms = ms if prev_ms is None else 0.6 * ms + 0.4 * prev_ms
+    prev_ms = ms
+    sk = 1 + z  # stroke grows with punch-ins
+    d = cv2.distanceTransform((ms < 0.5).astype(np.uint8), cv2.DIST_L2, 5)
+    o_or = np.clip(R_OR * sk + 1 - d, 0, 1)                 # orange band (and inside)
+    o_ink = np.clip((R_OR + R_INK) * sk + 1 - d, 0, 1)      # ink keyline
+    o_ink[int(H * 0.985):, :] = 0; o_or[int(H * 0.985):, :] = 0
+    glow = cv2.GaussianBlur(o_or, (0, 0), 38)
+    sh = cv2.GaussianBlur(np.roll(np.roll(o_ink, 16, 0), 16, 1), (0, 0), 7)
     frame = bg * (1 - 0.38 * sh[..., None])
+    g = (GLOW * glow)[..., None]
+    frame = frame + (ORANGE * 1.05 - frame) * g
+    frame = frame * (1 - o_ink[..., None]) + INK * o_ink[..., None]
+    frame = frame * (1 - o_or[..., None]) + ORANGE * o_or[..., None]
     frame = frame * (1 - pa[..., None]) + prgb * pa[..., None]
     ov = cv2.imread(os.path.join(fdir, f"ov_{i:04d}.png") if not preview else os.path.join(fdir, f"t{t:.2f}.png"), cv2.IMREAD_UNCHANGED)
     if ov is not None:
