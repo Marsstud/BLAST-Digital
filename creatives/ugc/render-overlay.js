@@ -1,5 +1,5 @@
 // node render-overlay.js <outDir> <durationSec> [fps] [onlyTimes,comma]
-// env WORDS=<words.json> OVERLAY=<file.html> pick another script (defaults: take2.words.json, overlay.html)
+// env WORDS=<words.json> OVERLAY=<file.html> BG=<bg.html> pick another script (defaults: take2.words.json, overlay.html)
 // Renders bg.png and transparent overlay frames (overlay.html driven by window.seek)
 const { chromium } = require('playwright');
 const fs = require('fs'), path = require('path');
@@ -10,7 +10,7 @@ const fs = require('fs'), path = require('path');
   const words = JSON.parse(fs.readFileSync(process.env.WORDS || path.join(__dirname, 'take2.words.json'), 'utf8'));
   const b = await chromium.launch();
   const p = await b.newPage({ viewport: { width: 1080, height: 1920 } });
-  await p.goto('file://' + path.join(__dirname, 'bg.html'));
+  await p.goto('file://' + path.join(__dirname, process.env.BG || 'bg.html'));
   await p.evaluate(() => document.fonts.ready);
   await p.waitForTimeout(400);
   await p.screenshot({ path: path.join(out, 'bg.png') });

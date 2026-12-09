@@ -16,6 +16,7 @@ FOCUS = os.environ.get('FOCUS')               # source y of the face: zoom keeps
 # comic outline: orange stroke + ink keyline + soft orange glow
 ORANGE = np.float32([255, 77, 31]); INK = np.float32([17, 17, 17])
 R_OR, R_INK, GLOW = 13, 6, 0.55
+OUTLINE = os.environ.get('OUTLINE', '1') != '0'   # OUTLINE=0: no comic outline/glow
 PUNCH = [(3.38, 3.90, 0.07, 760), (4.80, 5.46, 0.04, 760), (14.84, 15.44, 0.09, 760), (15.46, 99, 0.0, 760)]
 # env PUNCH='[[start,end,zoom,hard],...]' overrides; hard=1 jumps instantly (hides jump cuts)
 if os.environ.get('PUNCH'):
@@ -84,8 +85,10 @@ for i in idx:
     o_or = np.clip(R_OR * sk + 1 - d, 0, 1)                 # orange band (and inside)
     o_ink = np.clip((R_OR + R_INK) * sk + 1 - d, 0, 1)      # ink keyline
     o_ink[int(H * 0.985):, :] = 0; o_or[int(H * 0.985):, :] = 0
+    if not OUTLINE:
+        o_or[:] = 0; o_ink[:] = 0
     glow = cv2.GaussianBlur(o_or, (0, 0), 38)
-    sh = cv2.GaussianBlur(np.roll(np.roll(o_ink, 16, 0), 16, 1), (0, 0), 7)
+    sh = cv2.GaussianBlur(np.roll(np.roll(o_ink if OUTLINE else ms, 16, 0), 16, 1), (0, 0), 7)
     frame = bg * (1 - 0.38 * sh[..., None])
     g = (GLOW * glow)[..., None]
     frame = frame + (ORANGE * 1.05 - frame) * g
