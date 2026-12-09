@@ -1,0 +1,291 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../brand.css">
+<style>
+/* UGC-3 «100 000 ₸ — заявок ноль». Тёмный стиль. Тайминг по ugc3 cut.words.json */
+:root{--w:1080px;--h:1920px;--red:#ff2d2d;--wa:#25d366}
+html,body{background:transparent!important}
+.stage{position:relative;width:1080px;height:1920px;overflow:hidden}
+.el{position:absolute;opacity:0;will-change:transform,opacity}
+.card-ink{border-color:var(--signal)!important;box-shadow:10px 10px 0 var(--signal)!important}
+.card{box-shadow:10px 10px 0 var(--signal)!important}
+#bar{left:0;top:0;height:12px;background:var(--signal);opacity:1;width:0}
+
+/* 1. рекламный кабинет */
+#dash{left:56px;right:56px;top:84px;padding:30px 38px 34px}
+#dash .label{color:var(--muted);margin-bottom:18px;font-size:24px}
+.row{display:flex;align-items:baseline;justify-content:space-between;border-top:3px solid rgba(243,240,232,.14);padding:14px 0 6px}
+.row .k{font-family:var(--f-display);font-weight:800;font-size:38px;text-transform:uppercase;color:var(--paper)}
+.row .v{font-family:var(--f-display);font-weight:900;font-size:76px;color:var(--paper);letter-spacing:-.02em;font-variant-numeric:tabular-nums}
+#zero{color:var(--red);display:inline-block;transform-origin:center}
+.meter{height:16px;border-radius:8px;background:rgba(243,240,232,.12);margin-top:6px;overflow:hidden}
+.meter i{display:block;height:100%;width:0;background:var(--red)}
+#stamp{left:0;right:0;top:470px;text-align:center}
+#stamp b{display:inline-block;font-family:var(--f-display);font-weight:900;font-size:96px;text-transform:uppercase;color:var(--ink);
+  background:var(--signal);border:8px solid var(--ink);border-radius:22px;padding:6px 36px 10px;box-shadow:10px 10px 0 #000}
+
+/* 2. толпа и прицел */
+#crowd{left:50px;right:50px;top:78px;padding:26px 30px 28px}
+#crowd .label{margin-bottom:14px;font-size:26px;position:relative;height:30px}
+#crowd .label span{position:absolute;left:0;top:0;white-space:nowrap}
+#lb1{color:var(--muted)}#lb2{color:var(--signal)}
+.grid{position:relative;display:grid;grid-template-columns:repeat(9,1fr);gap:8px 6px}
+.p{height:88px;display:flex;align-items:flex-end;justify-content:center;position:relative}
+.p svg{width:62px;height:80px;fill:#5a5a63;transition:none}
+.p .ok{position:absolute;right:4px;top:0;width:34px;height:34px;border-radius:50%;background:var(--signal);border:3px solid var(--ink);
+  font:900 22px/28px var(--f-display);color:var(--ink);text-align:center;opacity:0}
+#scope{position:absolute;left:0;top:0;width:150px;height:150px;margin:-75px 0 0 -75px;opacity:0;pointer-events:none}
+#miss{right:70px;top:440px}
+#miss b{display:inline-block;font-family:var(--f-display);font-weight:900;font-size:62px;text-transform:uppercase;color:#fff;
+  background:var(--red);border:7px solid var(--ink);border-radius:18px;padding:4px 26px 8px;box-shadow:8px 8px 0 #000}
+#now{left:70px;top:452px;display:flex;align-items:center;gap:14px;background:var(--ink);border:4px solid var(--signal);border-radius:40px;padding:10px 26px 10px 20px;
+  font-family:var(--f-display);font-weight:900;font-size:40px;text-transform:uppercase;color:var(--paper)}
+#now i{width:22px;height:22px;border-radius:50%;background:var(--red);display:block}
+
+/* 3. делаем под них */
+#make{left:50px;right:50px;top:78px;padding:28px 32px 30px}
+#make .label{color:var(--signal);margin-bottom:18px;font-size:26px}
+.tiles{display:grid;grid-template-columns:1fr 1fr 1fr;gap:16px}
+.tile{border:4px solid var(--paper);border-radius:20px;padding:18px 10px 16px;text-align:center;opacity:0;background:rgba(243,240,232,.04)}
+.tile .ic{width:72px;height:72px;margin:0 auto 10px;border-radius:18px;background:var(--signal);border:4px solid var(--paper);display:flex;align-items:center;justify-content:center}
+.tile .ic svg{width:40px;height:40px;stroke:var(--ink);fill:none;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+.tile .tt{font-family:var(--f-display);font-weight:900;font-size:34px;text-transform:uppercase;color:var(--paper);line-height:1.05}
+.week{display:grid;grid-template-columns:repeat(7,1fr);gap:10px;margin-top:20px;opacity:0}
+.day{border:3px solid rgba(243,240,232,.35);border-radius:14px;height:74px;display:flex;flex-direction:column;align-items:center;justify-content:center;
+  font-family:var(--f-data);font-weight:700;font-size:20px;color:var(--muted);letter-spacing:.06em}
+.day b{font:900 30px/1 var(--f-display);color:var(--ink);margin-top:2px;opacity:0}
+.day.on{background:var(--signal);border-color:var(--signal);color:var(--ink)}
+.day.on b{opacity:1}
+
+/* 4. сообщения */
+.msg{left:70px;right:110px;display:flex;align-items:center;gap:20px;padding:20px 24px;border-radius:26px}
+.msg .av{flex:none;width:76px;height:76px;border-radius:50%;background:var(--wa);border:4px solid var(--ink);display:flex;align-items:center;justify-content:center}
+.msg .av svg{width:42px;height:42px;fill:#fff}
+.msg .nm{font-family:var(--f-display);font-weight:800;font-size:30px;text-transform:uppercase}
+.msg .tx{font-family:var(--f-body,var(--f-data));font-weight:600;font-size:30px;color:#333;margin-top:4px}
+.msg .tm{margin-left:auto;align-self:flex-start;font-family:var(--f-data);font-weight:700;font-size:22px;color:var(--muted)}
+#m1{top:84px}#m2{top:232px}#m3{top:380px}
+#badge{right:46px;top:64px;width:92px;height:92px;border-radius:50%;background:var(--red);border:6px solid var(--ink);
+  font:900 46px/80px var(--f-display);color:#fff;text-align:center}
+
+/* 5. отчёт */
+#rep{left:56px;right:56px;top:84px;padding:28px 36px 30px}
+#rep .top{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}
+#rep .label{color:var(--signal);font-size:26px}
+#rep .pill{font-family:var(--f-display);font-weight:900;font-size:30px;text-transform:uppercase;color:var(--ink);background:var(--signal);
+  border:4px solid var(--paper);border-radius:30px;padding:6px 20px;opacity:0}
+.chart{height:230px;display:flex;align-items:flex-end;gap:18px;border-bottom:4px solid rgba(243,240,232,.4);padding:0 6px}
+.chart i{flex:1;background:var(--paper);border-radius:10px 10px 0 0;height:0}
+.chart i:last-child{background:var(--signal)}
+.lbls{display:flex;gap:18px;padding:8px 6px 0}
+.lbls span{flex:1;text-align:center;font-family:var(--f-data);font-weight:700;font-size:20px;color:var(--muted);letter-spacing:.06em}
+#rep .h-s{color:var(--paper);margin-top:14px;font-size:40px}
+#rep .h-s .o{color:var(--signal)}
+
+/* 6. CTA */
+#cta{left:50px;right:50px;top:84px;padding:34px 40px 38px}
+#cta .label{color:var(--signal);margin-bottom:14px}
+#cta .h-m{font-size:70px;color:var(--paper)}
+#cta .h-m .o{color:var(--signal)}
+#cta .btn{margin-top:24px;display:inline-flex;align-items:center;gap:14px;background:var(--wa);color:#0b1a10;border:4px solid var(--paper);
+  font-family:var(--f-display);font-weight:800;font-size:40px;text-transform:uppercase;padding:16px 26px 16px 34px;border-radius:22px}
+#launch{right:46px;top:1170px;padding:18px 26px 20px;width:560px}
+#launch .tt{font-family:var(--f-display);font-weight:900;font-size:40px;text-transform:uppercase;color:var(--paper);line-height:1}
+#launch .tt .o{color:var(--signal)}
+.segs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:14px}
+.segs div{height:46px;border-radius:12px;border:3px solid var(--signal);font:900 28px/40px var(--f-display);text-align:center;color:var(--signal)}
+.segs div.on{background:var(--signal);color:var(--ink)}
+
+#flash{left:0;top:0;width:1080px;height:1920px;background:#fff}
+/* captions */
+#cap{left:40px;right:40px;top:1420px;text-align:center;opacity:1}
+#cap .ln{display:inline;font-family:var(--f-display);font-weight:900;font-size:82px;line-height:1.18;text-transform:uppercase;letter-spacing:-.02em;color:#fff;
+  -webkit-text-stroke:3px var(--ink);paint-order:stroke fill;text-shadow:6px 6px 0 #000}
+#cap .w{display:inline-block;padding:0 .1em;border-radius:12px;margin:0 .02em}
+#cap .w.on{background:var(--signal);color:var(--ink);-webkit-text-stroke:0;text-shadow:none;border:4px solid var(--ink);box-shadow:6px 6px 0 #000}
+#cap .w.kw{color:var(--signal)}
+#cap .w.kw.on{color:var(--ink)}
+#cap .w.red.on{background:var(--red);color:#fff}
+</style></head>
+<body><div class="stage">
+  <div id="bar" class="el"></div>
+
+  <div id="dash" class="el card-ink"><div class="label">Рекламный кабинет · этот месяц</div>
+    <div class="row"><span class="k">Потрачено</span><span class="v" id="spent">0 ₸</span></div>
+    <div class="meter"><i id="meter"></i></div>
+    <div class="row" style="margin-top:12px"><span class="k">Заявки</span><span class="v"><span id="zero">0</span></span></div>
+  </div>
+  <div id="stamp" class="el"><b>Знакомо?</b></div>
+
+  <div id="crowd" class="el card-ink">
+    <div class="label"><span id="lb1">Реклама настроена: на всех</span><span id="lb2">Находим тех, кому нужно</span></div>
+    <div class="grid" id="grid"></div>
+    <svg id="scope" viewBox="0 0 150 150" fill="none" stroke="#ff4d1f" stroke-width="6" stroke-linecap="round">
+      <circle cx="75" cy="75" r="52"/><circle cx="75" cy="75" r="6" fill="#ff4d1f" stroke="none"/>
+      <path d="M75 6v30M75 114v30M6 75h30M114 75h30"/></svg>
+  </div>
+  <div id="miss" class="el"><b>Деньги мимо</b></div>
+  <div id="now" class="el"><i></i>Нужно прямо сейчас</div>
+
+  <div id="make" class="el card-ink"><div class="label">Под них делаем</div>
+    <div class="tiles">
+      <div class="tile" data-t="9.75"><div class="ic"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="M10 9l5 3-5 3z" fill="#0e0e10"/></svg></div><div class="tt">Видео</div></div>
+      <div class="tile" data-t="10.23"><div class="ic"><svg viewBox="0 0 24 24"><path d="M5 6h14M5 11h14M5 16h9"/></svg></div><div class="tt">Тексты</div></div>
+      <div class="tile" data-t="11.15"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 18l5-6 4 3 7-9"/><path d="M15 6h5v5"/></svg></div><div class="tt">Ведём<br>рекламу</div></div>
+    </div>
+    <div class="week" id="week"></div>
+  </div>
+
+  <div id="m1" class="el card msg"><div class="av"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/></svg></div><div><div class="nm">Новая заявка</div><div class="tx">Здравствуйте, сколько стоит?</div></div><div class="tm">сейчас</div></div>
+  <div id="m2" class="el card msg"><div class="av"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/></svg></div><div><div class="nm">Новая заявка</div><div class="tx">Хочу записаться на завтра</div></div><div class="tm">сейчас</div></div>
+  <div id="m3" class="el card msg"><div class="av"><svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/></svg></div><div><div class="nm">Новая заявка</div><div class="tx">Есть в наличии? Беру</div></div><div class="tm">сейчас</div></div>
+  <div id="badge" class="el">3</div>
+
+  <div id="rep" class="el card-ink">
+    <div class="top"><div class="label">Отчёт по рекламе</div><div class="pill" id="pill">каждую неделю</div></div>
+    <div class="chart" id="chart"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <div class="lbls"><span>пн</span><span>вт</span><span>ср</span><span>чт</span><span>пт</span><span>сб</span><span>вс</span></div>
+    <div class="h-s">Видно, <span class="o">откуда заявки</span> и сколько стоят</div>
+  </div>
+
+  <div id="cta" class="el card-ink"><div class="label">Напишите нам</div><div class="h-m">Слово <span class="o">«реклама»</span><br>в WhatsApp</div>
+    <div class="btn">Написать <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 5l7 7-7 7"/></svg></div></div>
+  <div id="launch" class="el card-ink"><div class="tt">Запуск <span class="o">за 3 дня</span></div>
+    <div class="segs"><div id="d1">1</div><div id="d2">2</div><div id="d3">3</div></div></div>
+
+  <div id="cap" class="el"></div>
+  <div id="flash" class="el"></div>
+</div>
+<script>
+const W = window.WORDS;
+const SHOW = {0:'100',1:'000',2:'₸',7:'знакомо?',32:'тексты',34:'ведём',44:'ведём',45:'отчёт',49:'«реклама»',50:'в WhatsApp'};
+const KW = new Set([2,6,14,17,25,30,32,37,41,45,47,49,50,53,54]);
+const RED = new Set([2,6,14]);
+const GROUPS = [[0,2],[3,4],[5,6],[7,7],[8,9],[10,12],[13,14],[15,17],[18,20],[21,23],[24,25],[26,29],[30,32],[33,35],[36,37],[38,41],[42,45],[46,47],[48,50],[51,54]];
+const END = window.END || 18.8;
+const HITS = [1.81, 2.17, 4.57, 4.99, 8.73, 12.95, 16.19, 17.53];
+const $ = id => document.getElementById(id);
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const outBack=x=>{const c=2.2;x=clamp(x);return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+const ease=x=>{x=clamp(x);return 1-Math.pow(1-x,3)};
+function seg(el,t,a,b,{from='up',dur=.2}={}){
+  const e=typeof el==='string'?$(el):el;
+  if(t<a||t>b+.12){e.style.opacity=0;return 0}
+  const pin=clamp((t-a)/dur), pout=clamp((t-b)/.12);
+  const k=outBack(pin), o=clamp(pin*2.5)*(1-pout);
+  let tr='';
+  if(from==='up') tr=`translateY(${(1-k)*140 - pout*40}px)`;
+  if(from==='down') tr=`translateY(${(1-k)*-160}px)`;
+  if(from==='pop') tr=`scale(${.2+.8*k - pout*.15})`;
+  if(from==='slam') tr=`scale(${2.6-1.6*k})`;
+  if(from==='left') tr=`translateX(${(1-k)*-600}px)`;
+  if(from==='right') tr=`translateX(${(1-k)*600}px)`;
+  const base=e.dataset.rot?` rotate(${e.dataset.rot}deg)`:'';
+  e.style.opacity=o; e.style.transform=tr+base;
+  return 1;
+}
+// толпа 9×3
+const PERSON='<svg viewBox="0 0 62 80"><circle cx="31" cy="20" r="15"/><path d="M4 80c0-20 12-34 27-34s27 14 27 34z"/></svg>';
+const grid=$('grid'); for(let i=0;i<27;i++){const d=document.createElement('div');d.className='p';d.innerHTML=PERSON+'<div class="ok">✓</div>';grid.appendChild(d)}
+const P=[...grid.children];
+const TARGETS=[[3,5.65],[11,6.45],[22,7.21],[7,7.65],[16,8.29]]; // [индекс человека, момент захвата]
+const week=$('week'); ['пн','вт','ср','чт','пт','сб','вс'].forEach(d=>{const e=document.createElement('div');e.className='day';e.innerHTML=d+'<b>✓</b>';week.appendChild(e)});
+const DAYS=[...week.children];
+const BARS=[.28,.36,.33,.5,.58,.7,.92];
+function center(el){const g=$('crowd').getBoundingClientRect(),r=el.getBoundingClientRect();return [r.left-g.left+r.width/2,r.top-g.top+r.height/2-10]}
+function crowd(t){
+  if(!seg('crowd',t,3.33,8.65,{from:'up'})) return;
+  const phase2=t>=4.99;
+  $('lb1').style.opacity=phase2?0:1; $('lb2').style.opacity=phase2?1:0;
+  $('lb2').style.transform=`translateY(${phase2?(1-ease((t-4.99)/.2))*30:0}px)`;
+  P.forEach((p,i)=>{
+    const col=i%9,row=Math.floor(i/9);
+    const a=3.36+col*.035+row*.02, k=outBack((t-a)/.18);
+    const svg=p.firstChild, ok=p.querySelector('.ok');
+    p.style.transform=`scale(${t<a?0:.4+.6*k})`;
+    let fill='#5a5a63', op=1;
+    if(!phase2 && t>=3.61){ // реклама «бьёт» по всем — волна
+      const w=Math.sin((t-3.61)*9 - col*.7); fill=w>0?'#ff4d1f':'#7a7a84'; op=.55+.3*Math.max(0,w);
+    }
+    if(phase2){ fill='#3c3c44'; op=1;
+      const tg=TARGETS.find(([j])=>j===i);
+      if(tg && t>=tg[1]){ fill='#ff4d1f'; const kk=outBack((t-tg[1])/.2); p.style.transform=`scale(${1+.25*(1-kk)+.08})`; ok.style.opacity=1; ok.style.transform=`scale(${kk})`; }
+      else ok.style.opacity=0;
+    } else ok.style.opacity=0;
+    svg.style.fill=fill; svg.style.opacity=op;
+  });
+  const sc=$('scope');
+  if(!phase2){sc.style.opacity=0;return}
+  // прицел летит к следующей цели и «защёлкивается»
+  let from=[440,190], to=from, a0=4.99, a1=5.65;
+  for(let n=0;n<TARGETS.length;n++){
+    const [j,tl]=TARGETS[n];
+    const prev=n? center(P[TARGETS[n-1][0]]):[440,190];
+    const pt=n? TARGETS[n-1][1]+.12 : 5.1;
+    if(t<tl){from=prev;to=center(P[j]);a0=pt;a1=tl;break}
+    from=to=center(P[j]);a0=a1=tl;
+  }
+  const k=a1>a0?ease((t-a0)/(a1-a0)):1;
+  const x=from[0]+(to[0]-from[0])*k, y=from[1]+(to[1]-from[1])*k;
+  const lock=TARGETS.some(([,tl])=>t>=tl&&t<tl+.15);
+  sc.style.opacity=clamp((t-4.99)/.15);
+  sc.style.transform=`translate(${x}px,${y}px) scale(${lock?.82:1}) rotate(${(t-4.99)*60}deg)`;
+}
+function caption(t){
+  const cap=$('cap');
+  let g=GROUPS.findIndex(([i,j],n)=>t>=W[i][0]-.05 && (n+1<GROUPS.length? t<W[GROUPS[n+1][0]][0]-.05 : t<END));
+  if(g<0){cap.innerHTML='';return}
+  const [i,j]=GROUPS[g];
+  const gs=W[i][0]-.05, p=outBack((t-gs)/.12);
+  let html='<span class="ln">';
+  for(let k=i;k<=j;k++){
+    const on=t>=W[k][0]-.03;
+    const cls=['w']; if(KW.has(k)) cls.push('kw'); if(RED.has(k)) cls.push('red');
+    if(on && t<(k<j?W[k+1][0]:W[k][1]+.3) && KW.has(k)) cls.push('on');
+    const wp=outBack((t-W[k][0]+.03)/.12);
+    html+=`<span class="${cls.join(' ')}" style="visibility:${on?'visible':'hidden'};transform:scale(${on?.6+.4*wp:1})">${SHOW[k]||W[k][2]}</span> `;
+  }
+  cap.innerHTML=html+'</span>';
+  cap.style.transform=`scale(${.8+.2*p})`;
+}
+const fmt=n=>Math.round(n).toString().replace(/\B(?=(\d{3})+(?!\d))/g,' ')+' ₸';
+window.seek=function(t){
+  $('bar').style.width=(clamp(t/END)*1080)+'px';
+  // 1. кабинет: деньги крутятся, заявок 0
+  if(seg('dash',t,0.0,3.25,{from:'down',dur:.22})){
+    const k=ease((t-0.09)/0.85); $('spent').textContent=fmt(100000*k);
+    $('meter').style.width=(k*100)+'%';
+    const z=$('zero'), zk=outBack((t-1.81)/.16);
+    z.style.transform=t>=1.81?`scale(${1+1.2*(1-zk)}) translateX(${t<2.3?Math.sin(t*90)*8*(1-clamp((t-1.81)/.5)):0}px)`:'none';
+    z.style.fontSize=t>=1.81?'110px':'76px';
+  }
+  $('stamp').dataset.rot=-6; seg('stamp',t,2.17,3.25,{from:'slam',dur:.14});
+  // 2. толпа → прицел
+  crowd(t);
+  $('miss').dataset.rot=7; seg('miss',t,4.57,4.97,{from:'slam',dur:.12});
+  if(seg('now',t,7.97,8.65,{from:'pop',dur:.16})){ $('now').firstChild.style.opacity=(Math.sin(t*14)>0)?1:.25; }
+  // 3. делаем под них + каждый день
+  if(seg('make',t,8.73,12.55,{from:'right'})){
+    document.querySelectorAll('.tile').forEach(e=>{const a=+e.dataset.t,k=outBack((t-a)/.18);e.style.opacity=t>=a?1:0;e.style.transform=t>=a?`translateY(${(1-k)*80}px) scale(${.6+.4*k})`:'none'});
+    const wk=$('week'); wk.style.opacity=clamp((t-11.6)/.12);
+    DAYS.forEach((d,n)=>{d.classList.toggle('on',t>=11.71+n*.08)});
+  }
+  // 4. заявки в WhatsApp
+  seg('m1',t,12.95,14.2,{from:'right',dur:.16}); seg('m2',t,13.25,14.2,{from:'left',dur:.16}); seg('m3',t,13.67,14.2,{from:'right',dur:.16});
+  if(seg('badge',t,12.95,14.2,{from:'pop',dur:.14})){ $('badge').textContent=t>=13.67?3:t>=13.25?2:1; }
+  // 5. отчёт
+  if(seg('rep',t,14.23,16.12,{from:'up'})){
+    [...$('chart').children].forEach((b,n)=>{b.style.height=(BARS[n]*100*ease((t-14.85-n*.06)/.35))+'%'});
+    const pk=outBack((t-15.39)/.16); $('pill').style.opacity=t>=15.39?1:0; $('pill').style.transform=`scale(${t>=15.39?.5+.5*pk:1})`;
+  }
+  // 6. CTA + запуск за 3 дня
+  seg('cta',t,16.19,END,{from:'up'});
+  const btn=document.querySelector('#cta .btn'); btn.style.transform=`scale(${t>16.6?1+.06*Math.sin((t-16.6)*8):1})`;
+  $('launch').dataset.rot=-3; seg('launch',t,17.53,END,{from:'slam',dur:.16});
+  ['d1','d2','d3'].forEach((d,n)=>$(d).classList.toggle('on',t>=[18.05,18.21,18.37][n]));
+  let f=0; for(const h of HITS){ if(t>=h&&t<h+.1) f=Math.max(f,.5*(1-(t-h)/.1)); }
+  $('flash').style.opacity=f;
+  caption(t);
+};
+</script>
+</body></html>
