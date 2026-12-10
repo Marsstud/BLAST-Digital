@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="ru"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../brand.css">
+<style>
+/* UGC-2 «Не буду объяснять» — динамичная версия: быстрые входы, штампы, вспышки. Тайминг по cut.words.json */
+:root{--w:1080px;--h:1920px}
+html,body{background:transparent!important}
+.stage{position:relative;width:1080px;height:1920px;overflow:hidden}
+.el{position:absolute;opacity:0;will-change:transform,opacity}
+#bar{left:0;top:0;height:12px;background:var(--signal);opacity:1;width:0}
+#hook{left:60px;right:60px;top:110px;padding:32px 40px 40px}
+#hook .h-m{font-size:78px}
+#stamp{right:56px;top:380px;font-family:var(--f-display);font-weight:900;font-size:58px;text-transform:uppercase;color:var(--signal);
+  border:8px solid var(--signal);border-radius:18px;padding:8px 26px;background:rgba(255,255,255,.92);box-shadow:8px 8px 0 var(--ink)}
+#key{left:60px;right:60px;top:140px;padding:40px 44px;text-align:center}
+#key .h-l{font-size:112px;color:var(--paper)}
+#key .h-l .o{color:var(--signal)}
+#list{left:50px;right:50px;top:80px;padding:28px 34px 32px}
+#list .label{color:var(--signal);margin-bottom:18px;font-size:26px}
+#list .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px 18px}
+.item{display:flex;align-items:center;gap:16px;font-family:var(--f-display);font-weight:800;font-size:34px;text-transform:uppercase;letter-spacing:-.01em;opacity:0}
+.item .box{flex:none;width:52px;height:52px;border:4px solid var(--ink);border-radius:12px;display:flex;align-items:center;justify-content:center;background:var(--signal);font-size:34px;color:var(--ink)}
+.item.wide{grid-column:1 / span 2}
+#phone{left:60px;right:60px;top:120px;padding:34px 40px;text-align:center}
+#phone .h-m{font-size:72px;color:var(--paper)}
+#phone .h-m .o{color:var(--signal)}
+.toast{left:90px;right:90px;padding:22px 26px;display:flex;align-items:center;gap:20px;border-radius:24px}
+.toast .ic{flex:none;width:70px;height:70px;border-radius:18px;background:var(--signal);border:4px solid var(--ink);display:flex;align-items:center;justify-content:center;font-family:var(--f-display);font-weight:900;font-size:34px}
+.toast .tt{font-family:var(--f-display);font-weight:800;font-size:32px;text-transform:uppercase}
+.toast .ts{font-family:var(--f-data);font-weight:700;font-size:22px;color:var(--muted);letter-spacing:.06em;margin-top:4px}
+.toast .tm{margin-left:auto;font-family:var(--f-data);font-weight:700;font-size:22px;color:var(--muted)}
+#t1{top:90px}#t2{top:230px}#t3{top:370px}
+#cta{left:50px;right:50px;top:90px;padding:36px 40px 40px}
+#cta .label{color:var(--signal);margin-bottom:14px}
+#cta .h-m{font-size:66px;color:var(--paper)}
+#cta .h-m .o{color:var(--signal)}
+#cta .btn{margin-top:26px;display:inline-flex;align-items:center;gap:14px;background:#25d366;color:#0b1a10;border:4px solid var(--paper);
+  font-family:var(--f-display);font-weight:800;font-size:40px;text-transform:uppercase;padding:16px 26px 16px 34px;border-radius:22px}
+#days{right:50px;top:1220px;font-size:40px;padding:14px 28px;line-height:1.1}
+#flash{left:0;top:0;width:1080px;height:1920px;background:#fff}
+/* captions */
+#cap{left:40px;right:40px;top:1420px;text-align:center;opacity:1}
+#cap .ln{display:inline;font-family:var(--f-display);font-weight:900;font-size:82px;line-height:1.18;text-transform:uppercase;letter-spacing:-.02em;color:#fff;
+  -webkit-text-stroke:3px var(--ink);paint-order:stroke fill;text-shadow:6px 6px 0 var(--ink)}
+#cap .w{display:inline-block;padding:0 .1em;border-radius:12px;margin:0 .02em}
+#cap .w.on{background:var(--signal);color:var(--ink);-webkit-text-stroke:0;text-shadow:none;border:4px solid var(--ink);box-shadow:6px 6px 0 var(--ink)}
+#cap .w.kw{color:var(--signal)}
+#cap .w.kw.on{color:var(--ink)}
+/* тёмная тема: чёрные карточки с оранжевой рамкой, белые — с оранжевой тенью */
+.card-ink{border-color:var(--signal)!important;box-shadow:10px 10px 0 var(--signal)!important}
+.card{box-shadow:10px 10px 0 var(--signal)!important}
+#cap .ln{text-shadow:6px 6px 0 #000}
+</style></head>
+<body><div class="stage">
+  <div id="bar" class="el"></div>
+
+  <div id="hook" class="el card"><div class="label" style="color:var(--muted);margin-bottom:12px">Таргет под ключ</div><div class="h-m">Что такое <span class="mark">таргет</span>?</div></div>
+  <div id="stamp" class="el">Вам не нужно</div>
+
+  <div id="key" class="el card-ink"><div class="h-l">Вам нужны <span class="o">заявки</span></div></div>
+
+  <div id="list" class="el card"><div class="label">Берём на себя</div>
+    <div class="grid">
+      <div class="item" data-t="5.28"><span class="box">✓</span>Кабинет</div>
+      <div class="item" data-t="6.24"><span class="box">✓</span>Аудитории</div>
+      <div class="item" data-t="7.04"><span class="box">✓</span>Видео</div>
+      <div class="item" data-t="7.52"><span class="box">✓</span>Тексты</div>
+      <div class="item wide" data-t="8.16"><span class="box">✓</span>Ведение рекламы</div>
+    </div></div>
+
+  <div id="phone" class="el card-ink"><div class="h-m">От вас <span class="o">только</span><br>телефон</div></div>
+
+  <div id="t1" class="el card toast"><div class="ic">+1</div><div><div class="tt">Новая заявка</div><div class="ts">WhatsApp · из рекламы</div></div><div class="tm">сейчас</div></div>
+  <div id="t2" class="el card toast"><div class="ic">+1</div><div><div class="tt">Новая заявка</div><div class="ts">Instagram Direct</div></div><div class="tm">сейчас</div></div>
+  <div id="t3" class="el card toast"><div class="ic">+1</div><div><div class="tt">Новая заявка</div><div class="ts">WhatsApp · из рекламы</div></div><div class="tm">сейчас</div></div>
+
+  <div id="cta" class="el card-ink"><div class="label">Напишите нам</div><div class="h-m">Слово <span class="o">«таргет»</span><br>в WhatsApp</div>
+    <div class="btn">Написать <svg width="34" height="34" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12h15M13 5l7 7-7 7"/></svg></div></div>
+  <div id="days" class="el sticker h-s">через 3 дня<br>реклама работает</div>
+
+  <div id="cap" class="el"></div>
+  <div id="flash" class="el"></div>
+</div>
+<script>
+const W = window.WORDS;               // [[start,end,word],...] from cut.words.json
+const SHOW = {15:'кабинеты,',16:'аудитории,',17:'видео,',18:'тексты',20:'ведение',22:'берём',37:'«таргет»',39:'WhatsApp'};
+const KW = new Set([6,13,22,29,34,37,39,42,43,45]);
+const GROUPS = [[0,3],[4,6],[7,10],[11,13],[14,14],[15,15],[16,16],[17,18],[19,20],[21,24],[25,27],[28,29],[30,33],[34,34],[35,37],[38,39],[40,43],[44,45]];
+const END = window.END || 18;
+// моменты «удара»: вспышка (совпадают с жёсткими наездами в composite и звуками в миксе)
+const HITS = [2.67, 3.39, 4.49, 9.92, 12.40, 12.96];
+const $ = id => document.getElementById(id);
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const outBack=x=>{const c=2.2;x=clamp(x);return 1+(c+1)*Math.pow(x-1,3)+c*Math.pow(x-1,2)};
+function seg(el,t,a,b,{from='up',dur=.2}={}){
+  const e=typeof el==='string'?$(el):el;
+  if(t<a||t>b+.12){e.style.opacity=0;return}
+  const pin=clamp((t-a)/dur), pout=clamp((t-b)/.12);
+  const k=outBack(pin), o=clamp(pin*2.5)*(1-pout);
+  let tr='';
+  if(from==='up') tr=`translateY(${(1-k)*140 - pout*40}px)`;
+  if(from==='pop') tr=`scale(${.2+.8*k - pout*.15})`;
+  if(from==='slam') tr=`scale(${2.6-1.6*k})`;
+  if(from==='left') tr=`translateX(${(1-k)*-600}px)`;
+  if(from==='right') tr=`translateX(${(1-k)*600}px)`;
+  const base=e.dataset.rot?` rotate(${e.dataset.rot}deg)`:'';
+  e.style.opacity=o; e.style.transform=tr+base;
+}
+function caption(t){
+  const cap=$('cap');
+  let g=GROUPS.findIndex(([i,j],n)=>t>=W[i][0]-.05 && (n+1<GROUPS.length? t<W[GROUPS[n+1][0]][0]-.05 : t<END));
+  if(g<0){cap.innerHTML='';return}
+  const [i,j]=GROUPS[g];
+  const gs=W[i][0]-.05, p=outBack((t-gs)/.12);
+  let html='<span class="ln">';
+  for(let k=i;k<=j;k++){
+    const on=t>=W[k][0]-.03;
+    const cls=['w']; if(KW.has(k)) cls.push('kw'); if(on && t<(k<j?W[k+1][0]:W[k][1]+.3) && KW.has(k)) cls.push('on');
+    const wp=outBack((t-W[k][0]+.03)/.12);
+    html+=`<span class="${cls.join(' ')}" style="visibility:${on?'visible':'hidden'};transform:scale(${on?.6+.4*wp:1})">${SHOW[k]||W[k][2]}</span> `;
+  }
+  cap.innerHTML=html+'</span>';
+  cap.style.transform=`scale(${.8+.2*p})`;
+}
+window.seek=function(t){
+  $('bar').style.width=(clamp(t/END)*1080)+'px';
+  seg('hook',t,0.0,3.3,{from:'left'});
+  $('stamp').dataset.rot=-8; seg('stamp',t,2.67,3.3,{from:'slam',dur:.14});
+  seg('key',t,3.39,4.42,{from:'pop'});
+  seg('list',t,4.49,9.85,{from:'right'});
+  document.querySelectorAll('.item').forEach((it,n)=>{
+    const a=+it.dataset.t, p=outBack((t-a)/.16);
+    it.style.opacity=t>=a?1:0;
+    it.style.transform=t>=a?`translateX(${(1-p)*(n%2?300:-300)}px) scale(${.7+.3*p})`:'none';
+  });
+  seg('phone',t,9.92,11.85,{from:'pop'});
+  seg('t1',t,11.92,12.9,{from:'right'}); seg('t2',t,12.18,12.9,{from:'left'}); seg('t3',t,12.40,12.9,{from:'right'});
+  seg('cta',t,12.96,END,{from:'up'});
+  $('days').dataset.rot=-4; seg('days',t,15.24,END,{from:'slam',dur:.16});
+  const btn=document.querySelector('#cta .btn'); btn.style.transform=`scale(${t>13.6?1+.06*Math.sin((t-13.6)*8):1})`;
+  let f=0; for(const h of HITS){ if(t>=h&&t<h+.1) f=Math.max(f,.55*(1-(t-h)/.1)); }
+  $('flash').style.opacity=f;
+  caption(t);
+};
+</script>
+</body></html>

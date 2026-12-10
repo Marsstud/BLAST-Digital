@@ -1,0 +1,69 @@
+/* ================================================================
+   ДИЗАЙН-СИСТЕМА КРЕАТИВОВ «ТАРГЕТ» — без бренда, продаёт саму услугу
+   Идея стиля: «рекламный кабинет на бумаге» — тёплая бумага, жирная
+   чёрная типографика, сигнальный оранжевый, жёсткие блоки с тенью-сдвигом
+   (neo-brutalism). Выделяется в тёмной ленте Instagram/TikTok и читается
+   с телефона за 1 секунду.
+   ================================================================ */
+@import url('https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700;800;900&family=Inter+Tight:wght@500;600;700;800&family=JetBrains+Mono:wght@500;700&display=block');
+:root{
+  /* Палитра: 1 фон, 1 текст, 1 акцент, 1 вспомогательный. Не больше. */
+  --paper:#f3f0e8;   /* фон — тёплая бумага */
+  --card:#ffffff;    /* блоки */
+  --ink:#111111;     /* текст, обводки, тени */
+  --signal:#ff4d1f;  /* акцент: главное слово, кнопка, стикер */
+  --muted:#8a8780;   /* второстепенное, «было», зачёркнутое */
+  --ok:#111111;      /* «стало» = чёрный блок, без лишнего цвета */
+  /* Шрифты: роль → гарнитура */
+  --f-display:'Unbounded',sans-serif;   /* хук / заголовок — широкий, тяжёлый */
+  --f-text:'Inter Tight',sans-serif;    /* пояснения — плотный, читаемый */
+  --f-data:'JetBrains Mono',monospace;  /* метки, цифры, «интерфейс» */
+  /* Блоки */
+  --bw:4px; --r:26px; --shadow:12px 12px 0 var(--ink); --shadow-s:7px 7px 0 var(--ink);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:var(--w);height:var(--h);overflow:hidden;background:var(--paper)}
+body{font-family:var(--f-text);color:var(--ink);-webkit-font-smoothing:antialiased}
+.canvas{position:relative;width:var(--w);height:var(--h);overflow:hidden;background:var(--paper)}
+/* фактура бумаги + точечная сетка «миллиметровки» */
+.canvas::before{content:'';position:absolute;inset:0;pointer-events:none;
+  background-image:radial-gradient(rgba(17,17,17,.13) 1.6px,transparent 1.8px);background-size:36px 36px;opacity:.55}
+.canvas::after{content:'';position:absolute;inset:0;pointer-events:none;opacity:.10;mix-blend-mode:multiply;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.dark{background:var(--ink);color:var(--paper)}
+.dark::before{background-image:radial-gradient(rgba(243,240,232,.12) 1.6px,transparent 1.8px)}
+
+/* ---------- ТИПОГРАФИКА (шкала для ширины 1080) ---------- */
+.h-xl{font-family:var(--f-display);font-weight:900;font-size:132px;line-height:.98;letter-spacing:-.035em;text-transform:uppercase}
+.h-l {font-family:var(--f-display);font-weight:800;font-size:96px;line-height:1.02;letter-spacing:-.03em;text-transform:uppercase}
+.h-m {font-family:var(--f-display);font-weight:800;font-size:64px;line-height:1.06;letter-spacing:-.025em;text-transform:uppercase}
+.h-s {font-family:var(--f-display);font-weight:700;font-size:40px;line-height:1.1;letter-spacing:-.01em;text-transform:uppercase}
+.t-l {font-size:40px;font-weight:600;line-height:1.3;letter-spacing:-.01em}
+.t-m {font-size:32px;font-weight:600;line-height:1.32}
+.t-s {font-size:26px;font-weight:600;line-height:1.35;color:var(--muted)}
+.label{font-family:var(--f-data);font-weight:700;font-size:22px;letter-spacing:.14em;text-transform:uppercase}
+b,strong{font-weight:800}
+.signal{color:var(--signal)} .muted{color:var(--muted)}
+
+/* маркер-выделение: плашка под словом */
+.mark{background:var(--signal);color:var(--ink);padding:0 .12em;margin:0 -.04em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+.mark-ink{background:var(--ink);color:var(--paper);padding:0 .12em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+/* зачёркивание «было» */
+.strike{position:relative;color:var(--muted);white-space:nowrap}
+.strike::after{content:'';position:absolute;left:-3%;right:-3%;top:50%;height:.12em;background:var(--signal);transform:rotate(-3deg)}
+
+/* ---------- БЛОКИ ---------- */
+.card{background:var(--card);border:var(--bw) solid var(--ink);border-radius:var(--r);box-shadow:var(--shadow)}
+.card-ink{background:var(--ink);color:var(--paper);border:var(--bw) solid var(--ink);border-radius:var(--r);box-shadow:12px 12px 0 var(--signal)}
+.card-ghost{background:transparent;border:var(--bw) dashed var(--muted);border-radius:var(--r);color:var(--muted)}
+.sticker{display:inline-flex;align-items:center;gap:12px;background:var(--signal);color:var(--ink);border:var(--bw) solid var(--ink);
+  border-radius:100px;padding:12px 26px;box-shadow:var(--shadow-s);transform:rotate(-4deg)}
+.chip{display:inline-flex;align-items:center;gap:10px;border:3px solid var(--ink);border-radius:100px;padding:10px 22px;background:var(--card)}
+.dot{width:14px;height:14px;border-radius:50%;background:var(--signal);display:inline-block}
+.btn{display:inline-flex;align-items:center;gap:20px;background:var(--signal);color:var(--ink);border:var(--bw) solid var(--ink);
+  border-radius:22px;padding:30px 44px;box-shadow:var(--shadow);font-family:var(--f-display);font-weight:800;font-size:36px;text-transform:uppercase;letter-spacing:-.01em}
+.btn .arr{display:inline-flex;width:62px;height:62px;border-radius:16px;background:var(--ink);color:var(--signal);align-items:center;justify-content:center;font-size:36px}
+/* верхняя «панель кабинета» вместо логотипа */
+.topbar{display:flex;justify-content:space-between;align-items:center}
+.topbar .label{display:flex;align-items:center;gap:12px}
+.live{width:14px;height:14px;border-radius:50%;background:var(--signal);box-shadow:0 0 0 6px rgba(255,77,31,.2)}

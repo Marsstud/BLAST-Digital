@@ -1,0 +1,405 @@
+<!doctype html>
+<html lang="ru"><head><meta charset="utf-8">
+<link rel="stylesheet" href="../brand.css">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;700&display=block" rel="stylesheet">
+<style>
+/* «Таргетолог» — трейлер боевика в технике бумажной перекладки.
+   Всё управляется window.seek(t); голова актёра — кадры из реального видео. */
+:root{--w:1080px;--h:1920px;--skin:#c79a7c;--tee:#1f2533;--vest:#3d4a2c;--vest2:#2e3a20;--strap:#6b4a2b;
+  --night:#161a2c;--sand:#e9c27a;--sky:#f6dfa6;--fire1:#ff4d1f;--fire2:#ffb000;--fire3:#ffe36b}
+html,body{background:#000}
+#stage{position:absolute;left:0;top:0;width:1080px;height:1920px;overflow:hidden;background:#000}
+.abs{position:absolute}
+.scene{position:absolute;inset:0;display:none}
+.paper{filter:url(#rough) drop-shadow(8px 10px 0 rgba(0,0,0,.35))}
+.papers{filter:url(#rough) drop-shadow(5px 6px 0 rgba(0,0,0,.30))}
+.trail{font-family:'Oswald',sans-serif;font-weight:700;text-transform:uppercase;letter-spacing:.02em;line-height:.95;text-align:center}
+.cap{position:absolute;left:60px;right:60px;bottom:300px;text-align:center;font-family:var(--f-display);font-weight:800;font-size:58px;
+  line-height:1.12;text-transform:uppercase;color:#fff;letter-spacing:-.02em;
+  text-shadow:0 0 0 #000,4px 4px 0 #000,-3px -3px 0 #000,3px -3px 0 #000,-3px 3px 0 #000,0 5px 0 #000}
+.cap .k{color:var(--fire2)}
+/* --- герой --- */
+#hero{position:absolute;left:0;top:0;width:1080px;height:1920px}
+#body{position:absolute;left:0;top:0}
+#headwrap{position:absolute;width:720px;height:855px;left:180px;top:250px;transform-origin:50% 85%}
+#head{width:100%;height:100%;
+  filter:drop-shadow(4px 0 0 #fff) drop-shadow(-4px 0 0 #fff) drop-shadow(0 4px 0 #fff) drop-shadow(0 -4px 0 #fff) drop-shadow(10px 12px 0 rgba(0,0,0,.35))}
+#shades{position:absolute;left:152px;top:370px;width:416px;transition:none}
+/* бары кино + зерно */
+.bar{position:absolute;left:0;right:0;height:96px;background:#000;z-index:50}
+#grain{position:absolute;inset:-60px;z-index:49;opacity:.13;mix-blend-mode:overlay;pointer-events:none;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 300 300' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+#vig{position:absolute;inset:0;z-index:48;pointer-events:none;background:radial-gradient(ellipse at 50% 45%,transparent 55%,rgba(0,0,0,.55) 100%)}
+#flash{position:absolute;inset:0;z-index:47;background:#fff;opacity:0}
+.cta-btn{display:inline-flex;align-items:center;gap:18px;background:#25d366;color:#0b1a10;border:5px solid #111;border-radius:100px;
+  padding:22px 46px;font-family:var(--f-display);font-weight:800;font-size:44px;text-transform:uppercase;box-shadow:9px 9px 0 #111}
+</style></head>
+<body>
+<svg width="0" height="0" style="position:absolute">
+  <filter id="rough" x="-10%" y="-10%" width="120%" height="120%">
+    <feTurbulence id="turb" type="fractalNoise" baseFrequency="0.035" numOctaves="2" seed="3"/>
+    <feDisplacementMap in="SourceGraphic" scale="7"/>
+  </filter>
+</svg>
+<div id="stage">
+
+  <!-- S1: бюджет горит -->
+  <div class="scene" id="s1" style="background:var(--night)">
+    <svg class="abs" width="1080" height="1920" viewBox="0 0 1080 1920">
+      <g fill="#f3f0e8" opacity=".85" class="papers">
+        <circle cx="140" cy="300" r="5"/><circle cx="880" cy="250" r="6"/><circle cx="700" cy="420" r="4"/><circle cx="300" cy="520" r="4"/><circle cx="960" cy="560" r="5"/><circle cx="520" cy="210" r="4"/>
+      </g>
+      <circle cx="900" cy="760" r="70" fill="#f3f0e8" class="papers"/>
+      <path class="paper" d="M0 1450 L180 1420 L420 1460 L700 1415 L1080 1450 L1080 1920 L0 1920Z" fill="#232842"/>
+      <!-- поленья -->
+      <g class="paper"><rect x="330" y="1440" width="420" height="56" rx="26" fill="#6b4a2b" transform="rotate(-9 540 1468)"/>
+        <rect x="330" y="1440" width="420" height="56" rx="26" fill="#7a5532" transform="rotate(9 540 1468)"/></g>
+    </svg>
+    <svg class="abs" id="fire" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+    <div class="abs" id="money"></div>
+    <!-- табличка бюджета -->
+    <div class="abs papers" style="left:120px;top:1580px;width:840px;background:#f3f0e8;border:6px solid #111;border-radius:18px;padding:18px 28px;transform:rotate(-2deg)">
+      <div class="label" style="font-size:26px">Рекламный бюджет</div>
+      <div id="budget" style="font-family:var(--f-display);font-weight:900;font-size:92px;letter-spacing:-.03em">500 000 ₸</div>
+    </div>
+    <div class="abs trail" id="t1" style="left:40px;right:40px;top:170px;font-size:104px;color:#f3f0e8"></div>
+  </div>
+
+  <!-- S2: заявок нет -->
+  <div class="scene" id="s2" style="background:var(--sky)">
+    <svg class="abs" width="1080" height="1920" viewBox="0 0 1080 1920">
+      <circle cx="900" cy="640" r="100" fill="#ffb000" class="paper"/>
+      <path class="paper" d="M0 1380 C240 1330 420 1400 640 1360 C820 1330 960 1370 1080 1350 L1080 1920 L0 1920Z" fill="var(--sand)"/>
+      <path class="paper" d="M120 1380 l30 -190 l26 0 l10 90 l40 -40 l20 10 l-50 80 l-6 50Z" fill="#5f8a3a"/>
+    </svg>
+    <!-- телефон -->
+    <div class="abs paper" id="phone0" style="left:290px;top:420px;width:500px;height:900px;background:#111;border-radius:64px;padding:26px">
+      <div style="width:100%;height:100%;background:#f3f0e8;border-radius:44px;padding:60px 34px;text-align:center">
+        <div class="label" style="font-size:24px;color:#8a8780">WhatsApp · Direct</div>
+        <div style="font-family:var(--f-display);font-weight:900;font-size:240px;line-height:1;margin-top:90px">0</div>
+        <div style="font-family:var(--f-display);font-weight:800;font-size:44px;text-transform:uppercase">заявок</div>
+        <div class="t-s" style="margin-top:70px;font-size:30px">Нет новых сообщений</div>
+      </div>
+    </div>
+    <svg class="abs" id="tumble" width="260" height="260" viewBox="-130 -130 260 260" style="left:0;top:0">
+      <g fill="none" stroke="#8a5a2b" stroke-width="7" stroke-linecap="round" class="papers">
+        <circle r="100"/><path d="M-90 -20 C-30 -90 40 -80 95 -10 M-80 40 C-20 -30 60 -20 90 50 M-40 -90 C-70 0 -20 80 30 95 M20 -95 C70 -30 40 60 -30 92 M-95 10 C-30 30 30 10 95 -30 M-60 70 C0 40 50 80 70 60"/>
+      </g>
+    </svg>
+    <div class="abs trail" id="t2" style="left:40px;right:40px;top:160px;font-size:110px;color:#111"></div>
+  </div>
+
+  <!-- S3/S4/S5/S6/S7: фон героя -->
+  <div class="scene" id="hbg" style="background:#111">
+    <svg class="abs" id="rays" width="2400" height="2400" viewBox="-1200 -1200 2400 2400" style="left:-660px;top:-300px"></svg>
+    <svg class="abs" id="city" width="1080" height="1920" viewBox="0 0 1080 1920">
+      <path class="paper" fill="#1b1b1b" d="M0 1500 L0 1180 L90 1180 L90 1080 L200 1080 L200 1230 L270 1230 L270 980 L380 980 L380 1200 L460 1200 L460 1120 L560 1120 L560 1260 L640 1260 L640 1010 L770 1010 L770 1190 L850 1190 L850 1100 L960 1100 L960 1240 L1080 1240 L1080 1500Z"/>
+      <g fill="#ffb000" opacity=".9"><rect x="295" y="1010" width="26" height="30"/><rect x="335" y="1060" width="26" height="30"/><rect x="665" y="1040" width="26" height="30"/><rect x="715" y="1090" width="26" height="30"/><rect x="110" y="1110" width="26" height="30"/><rect x="880" y="1130" width="26" height="30"/></g>
+    </svg>
+    <svg class="abs" id="boom" width="1080" height="1920" viewBox="0 0 1080 1920"></svg>
+  </div>
+
+  <!-- герой -->
+  <div id="hero" style="display:none">
+    <svg id="body" width="1080" height="1920" viewBox="0 0 1080 1920">
+      <g class="paper">
+        <!-- руки (позади торса) -->
+        <g id="armL" transform="rotate(0 300 1010)"><rect x="210" y="980" width="120" height="430" rx="56" fill="var(--tee)"/><rect x="222" y="1330" width="96" height="290" rx="46" fill="var(--skin)"/><circle cx="270" cy="1640" r="62" fill="var(--skin)"/></g>
+        <g id="armR" transform="rotate(0 780 1010)"><rect x="750" y="980" width="120" height="430" rx="56" fill="var(--tee)"/><rect x="762" y="1330" width="96" height="290" rx="46" fill="var(--skin)"/><circle cx="810" cy="1640" r="62" fill="var(--skin)"/></g>
+        <!-- торс -->
+        <path d="M300 960 C380 900 700 900 780 960 L840 1960 L240 1960Z" fill="var(--tee)"/>
+        <!-- жилет -->
+        <path d="M310 1000 L470 960 L470 1960 L270 1960Z" fill="var(--vest)"/>
+        <path d="M770 1000 L610 960 L610 1960 L810 1960Z" fill="var(--vest)"/>
+        <rect x="318" y="1300" width="130" height="150" rx="14" fill="var(--vest2)"/><rect x="632" y="1300" width="130" height="150" rx="14" fill="var(--vest2)"/>
+        <rect x="318" y="1500" width="130" height="150" rx="14" fill="var(--vest2)"/><rect x="632" y="1500" width="130" height="150" rx="14" fill="var(--vest2)"/>
+        <!-- патронташ -->
+        <path id="strap" d="M330 990 L410 960 L790 1560 L720 1610Z" fill="var(--strap)"/>
+      </g>
+    </svg>
+    <div class="abs" id="ammo"></div>
+    <div id="headwrap"><img id="head">
+      <svg id="shades" viewBox="0 0 324 90" class="papers"><path d="M0 8 L324 8 L324 22 L300 22 C296 70 250 86 210 82 C176 78 168 50 162 30 C156 50 148 78 114 82 C74 86 28 70 24 22 L0 22Z" fill="#0d0d0d"/>
+        <path d="M44 26 L100 26 L70 60Z M224 26 L280 26 L250 60Z" fill="#fff" opacity=".25"/></svg>
+    </div>
+    <!-- большой телефон в руке -->
+    <div class="abs paper" id="bigphone" style="left:700px;top:1040px;width:300px;height:540px;background:#111;border-radius:42px;padding:16px;display:none;transform-origin:50% 100%">
+      <div style="width:100%;height:100%;background:#f3f0e8;border-radius:30px;overflow:hidden;position:relative" id="bpscreen"></div>
+    </div>
+  </div>
+
+  <!-- титры/надписи поверх героя -->
+  <div class="abs trail" id="title" style="left:0;right:0;top:150px;font-size:168px;color:#fff;display:none;
+     text-shadow:8px 8px 0 #ff4d1f,16px 16px 0 #111"></div>
+  <div class="abs trail" id="t5" style="left:30px;right:30px;top:150px;font-size:120px;color:#fff;display:none;text-shadow:6px 6px 0 #111"></div>
+  <div class="abs" id="pop"></div>
+  <div class="cap" id="cap"></div>
+  <div class="abs card" id="cta" style="left:70px;right:70px;top:140px;padding:34px 40px;display:none;transform:rotate(-1.5deg)">
+    <div class="label" style="font-size:26px;color:#8a8780">Как получить аудит</div>
+    <div class="h-m" style="font-size:66px;margin-top:10px">Напишите <span class="mark">«реклама»</span> в WhatsApp</div>
+    <div style="margin-top:28px"><span class="cta-btn" id="ctab">Написать →</span></div>
+  </div>
+  <div class="abs sticker" id="audit" style="right:50px;top:690px;font-family:var(--f-display);font-weight:800;font-size:40px;text-transform:uppercase;display:none">
+    пришлём аудит<br>для вашей компании</div>
+
+  <!-- S8: финал -->
+  <div class="scene" id="s8" style="background:#111;z-index:30">
+    <svg class="abs" id="rays8" width="2400" height="2400" viewBox="-1200 -1200 2400 2400" style="left:-660px;top:-200px"></svg>
+    <div class="abs trail" style="left:0;right:0;top:300px;font-size:150px;color:#fff;text-shadow:8px 8px 0 #ff4d1f,16px 16px 0 #000" id="e1">Таргетолог</div>
+    <div class="abs" style="left:0;right:0;top:520px;text-align:center" id="e2"><span class="h-m" style="background:#ff4d1f;color:#111;padding:6px 22px;border:5px solid #111;box-shadow:9px 9px 0 #000;display:inline-block;transform:rotate(-2deg)">Таргет под ключ</span></div>
+    <div class="abs trail" style="left:0;right:0;top:720px;font-size:96px;color:#f3f0e8" id="e3">Уже в вашем<br><span style="color:#25d366">WhatsApp</span></div>
+    <div class="abs" style="left:0;right:0;top:1010px;text-align:center" id="e4"><span class="cta-btn">Напишите «реклама»</span></div>
+    <div class="abs label" style="left:0;right:0;bottom:150px;text-align:center;color:#8a8780;font-size:24px" id="e5">Instagram · Facebook · запуск за 3 дня</div>
+  </div>
+
+  <div id="flash"></div>
+  <div id="vig"></div>
+  <div id="grain"></div>
+  <div class="bar" style="top:0"></div><div class="bar" style="bottom:0"></div>
+</div>
+
+<script>
+const $ = id => document.getElementById(id);
+const clamp = (x, a = 0, b = 1) => Math.min(b, Math.max(a, x));
+const ease = x => { x = clamp(x); return x * x * (3 - 2 * x); };
+const back = x => { x = clamp(x); const c = 1.9; return 1 + (c + 1) * Math.pow(x - 1, 3) + c * Math.pow(x - 1, 2); };
+const prog = (t, a, d) => clamp((t - a) / d);
+const q = (t, f = 12) => Math.floor(t * f) / f;          // «перекладка»: движение рывками по 12 кадров/с
+const rnd = s => { const x = Math.sin(s * 9301 + 49297) * 233280; return x - Math.floor(x); };
+
+/* ---------- ТАЙМЛАЙН (сек) ---------- */
+const T = { s2: 3.9, s3: 5.9, boom: 7.18, a: 7.7, s5: 11.5, b: 14.0, c: 15.85, s8: 19.6, end: 23.4 };
+// реплики актёра: [начало в ролике, начало в исходнике, длительность]
+const CLIPS = [[T.a, 0.15, 3.8], [T.b, 13.62, 1.85], [T.c, 15.42, 3.75]];
+const FREEZE = 575;
+const SUBS = [ // [ролик с, по, текст]  (k = выделение)
+  [7.70, 9.15, 'Настроим и запустим <span class="k">рекламу</span>'],
+  [9.15, 10.85, 'в <span class="k">Instagram</span> для вашего бизнеса'],
+  [10.85, 11.5, 'за <span class="k">три дня</span>'],
+  [14.0, 15.85, 'вы просто получаете <span class="k">заявки</span>'],
+  [15.85, 17.3, 'напишите <span class="k">«реклама»</span> в WhatsApp'],
+  [17.3, 19.6, 'и мы пришлём <span class="k">аудит</span> для вашей компании']];
+
+/* ---------- огонь S1 ---------- */
+function flame(cx, base, w, h, seed) {
+  let d = `M${cx - w / 2} ${base}`;
+  const n = 7;
+  for (let i = 0; i <= n; i++) {
+    const x = cx - w / 2 + (w * i) / n, tip = (i % 2 ? 0.55 : 1) * h * (0.75 + 0.5 * rnd(seed + i));
+    d += ` Q${x - w / n / 2} ${base - tip * 0.5} ${x} ${base - tip}`;
+  }
+  return d + ` L${cx + w / 2} ${base}Z`;
+}
+function drawFire(t) {
+  const s = Math.floor(t * 8);
+  $('fire').innerHTML = `<g class="paper">
+    <path d="${flame(540, 1470, 520, 520, s)}" fill="var(--fire1)"/>
+    <path d="${flame(540, 1470, 380, 380, s + 50)}" fill="var(--fire2)"/>
+    <path d="${flame(540, 1470, 220, 230, s + 99)}" fill="var(--fire3)"/></g>`;
+}
+function drawMoney(t) {
+  let h = '';
+  for (let i = 0; i < 9; i++) {
+    const t0 = 0.15 + i * 0.38, p = (t - t0) / 1.1;
+    if (p < 0 || p > 1) continue;
+    const pq = Math.floor(p * 13) / 13;
+    const x = -150 + pq * 690 + (rnd(i) - .5) * 80, y = 1050 - Math.sin(pq * Math.PI) * 420 + pq * 380;
+    const r = pq * 540 * (rnd(i + 3) > .5 ? 1 : -1), sc = 1 - pq * 0.35;
+    h += `<div class="abs papers" style="left:${x}px;top:${y}px;width:230px;height:120px;background:#7fb069;border:5px solid #1f3d1a;border-radius:10px;
+      transform:rotate(${r}deg) scale(${sc});display:flex;align-items:center;justify-content:center;font-family:var(--f-display);font-weight:900;font-size:56px;color:#1f3d1a">₸</div>`;
+  }
+  $('money').innerHTML = h;
+}
+/* ---------- лучи/взрыв ---------- */
+function rays(el, col1, col2, rot) {
+  let h = `<g transform="rotate(${rot})">`;
+  for (let i = 0; i < 16; i++) h += `<path d="M0 0 L${1400 * Math.cos((i * 22.5 - 5.6) * Math.PI / 180)} ${1400 * Math.sin((i * 22.5 - 5.6) * Math.PI / 180)} L${1400 * Math.cos((i * 22.5 + 5.6) * Math.PI / 180)} ${1400 * Math.sin((i * 22.5 + 5.6) * Math.PI / 180)}Z" fill="${i % 2 ? col1 : col2}"/>`;
+  el.innerHTML = h + '</g>';
+}
+function star(cx, cy, r1, r2, n, seed) {
+  let d = '';
+  for (let i = 0; i < n * 2; i++) {
+    const a = (i / (n * 2)) * Math.PI * 2, r = (i % 2 ? r2 : r1) * (0.8 + 0.4 * rnd(seed + i));
+    d += (i ? 'L' : 'M') + (cx + r * Math.cos(a)).toFixed(0) + ' ' + (cy + r * Math.sin(a)).toFixed(0);
+  }
+  return d + 'Z';
+}
+function drawBoom(t) {
+  const p = prog(t, T.boom, 0.5);
+  if (t < T.boom) { $('boom').innerHTML = ''; return; }
+  const s = Math.floor(t * 10), k = back(p), fade = 1 - prog(t, T.boom + 0.9, 0.6);
+  $('boom').innerHTML = `<g class="paper" opacity="${fade}">
+    <path d="${star(540, 1100, 900 * k, 520 * k, 14, s)}" fill="var(--fire1)"/>
+    <path d="${star(540, 1100, 640 * k, 380 * k, 12, s + 7)}" fill="var(--fire2)"/>
+    <path d="${star(540, 1100, 380 * k, 230 * k, 10, s + 13)}" fill="var(--fire3)"/></g>`;
+}
+/* ---------- патроны-услуги S5 ---------- */
+const AMMO = ['Кабинет', 'Видео', 'Картинки', 'Тексты', 'Аудитория'];
+const AMMO_T = [11.95, 12.33, 12.71, 13.09, 13.47];
+function drawAmmo(t) {
+  if (t < T.s5) { $('ammo').innerHTML = ''; return; }
+  let h = '';
+  AMMO.forEach((w, i) => {
+    const t0 = AMMO_T[i], p = prog(t, t0 - 0.22, 0.22);
+    if (t < t0 - 0.22) return;
+    const tx = 540 + (i % 2 ? 40 : -40), ty = 1130 + i * 112;
+    const sx = i % 2 ? 1500 : -500, sy = 700 + i * 90;
+    const x = sx + (tx - sx) * ease(p), y = sy + (ty - sy) * ease(p);
+    h += `<div class="abs papers" style="left:${x - 230}px;top:${y - 48}px;width:460px;height:96px;background:#ffb000;border:6px solid #111;border-radius:48px 14px 14px 48px;
+      transform:rotate(${(i % 2 ? 4 : -4)}deg) scale(${p < 1 ? 1.3 : 1});display:flex;align-items:center;justify-content:center;gap:14px;
+      font-family:var(--f-display);font-weight:800;font-size:40px;text-transform:uppercase;color:#111"><span style="width:26px;height:26px;border-radius:50%;background:#111;display:inline-block"></span>${w}</div>`;
+  });
+  $('ammo').innerHTML = h;
+}
+/* ---------- уведомления в большом телефоне S6 ---------- */
+function drawPhone(t) {
+  const on = t >= T.b - 0.1 && t < T.c;
+  $('bigphone').style.display = on ? 'block' : 'none';
+  if (!on) return;
+  const p = prog(t, T.b - 0.1, 0.25);
+  const boomT = 15.22;
+  const shake = t > 14.6 && t < boomT ? (rnd(Math.floor(t * 24)) - .5) * 16 : 0;
+  const sc = t < boomT ? back(p) : 1 + 0.25 * ease(prog(t, boomT, 0.15));
+  $('bigphone').style.transform = `translate(${shake}px,0) rotate(${8 + shake / 3}deg) scale(${sc})`;
+  let n = 0, h = '';
+  for (let i = 0; i < 7; i++) { const ti = 14.15 + i * 0.16 * Math.pow(0.9, i); if (t >= ti) n++; }
+  for (let i = 0; i < n; i++)
+    h += `<div style="position:absolute;left:14px;right:14px;top:${20 + (n - 1 - i) * 92}px;height:80px;background:#fff;border:4px solid #111;border-radius:18px;
+      display:flex;align-items:center;gap:10px;padding:0 12px;font-family:var(--f-display);font-weight:800;font-size:22px;text-transform:uppercase">
+      <span style="background:#ff4d1f;border:3px solid #111;border-radius:10px;padding:2px 6px">+1</span>Заявка</div>`;
+  $('bpscreen').innerHTML = h;
+  // взрыв заявок
+  let pp = '';
+  if (t >= boomT) {
+    for (let i = 0; i < 12; i++) {
+      const a = (i / 12) * Math.PI * 2 + rnd(i) * .4, d = 80 + 620 * ease(prog(t, boomT, 0.55)) * (0.6 + 0.4 * rnd(i + 5));
+      pp += `<div class="abs papers" style="left:${850 + Math.cos(a) * d - 110}px;top:${1300 + Math.sin(a) * d - 40}px;background:#fff;border:4px solid #111;border-radius:16px;padding:10px 16px;
+        font-family:var(--f-display);font-weight:800;font-size:28px;text-transform:uppercase;transform:rotate(${(rnd(i + 9) - .5) * 40}deg)"><span style="color:#ff4d1f">+1</span> заявка</div>`;
+    }
+  }
+  $('pop').innerHTML = pp;
+}
+
+/* ---------- голова: какой кадр исходника ---------- */
+function headFrame(t) {
+  for (const [a, s, d] of CLIPS) if (t >= a && t < a + d) return Math.min(576, Math.round((s + t - a) * 30));
+  return FREEZE;
+}
+let curSrc = '';
+async function setHead(i) {
+  const src = window.HEADS + 'h_' + String(i).padStart(4, '0') + '.png';
+  if (src === curSrc) return;
+  curSrc = src; $('head').src = src;
+  await $('head').decode().catch(() => {});
+}
+function show(id, on) { $(id).style.display = on ? 'block' : 'none'; }
+function typeLines(el, lines, t) { // строки появляются по времени: [[t, html]]
+  el.innerHTML = lines.filter(l => t >= l[0]).map(l => l[1]).join('<br>');
+}
+
+window.seek = async function (t) {
+  // grain «дышит»
+  $('grain').style.transform = `translate(${(rnd(Math.floor(t * 24)) - .5) * 60}px,${(rnd(Math.floor(t * 24) + 7) - .5) * 60}px)`;
+  document.getElementById('turb').setAttribute('seed', 3 + Math.floor(t * 6) % 3);   // лёгкое «кипение» краёв
+
+  /* S1 */
+  show('s1', t < T.s2);
+  if (t < T.s2) {
+    drawFire(t); drawMoney(t);
+    const left = Math.max(0, 500000 * (1 - ease(prog(t, 0.6, 3.0))));
+    $('budget').textContent = (Math.round(left / 1000) * 1000).toLocaleString('ru-RU') + ' ₸';
+    $('budget').style.color = left < 1 ? '#ff4d1f' : '#111';
+    typeLines($('t1'), [[0.1, 'В мире,'], [1.0, 'где бизнес'], [1.8, '<span style="color:#ff4d1f">сливает бюджет</span>'], [2.8, 'на рекламу…']], t);
+  }
+  /* S2 */
+  show('s2', t >= T.s2 && t < T.s3);
+  if (t >= T.s2 && t < T.s3) {
+    const p = prog(q(t), T.s2, 2.0);
+    $('tumble').style.left = (-260 + p * 1400) + 'px';
+    $('tumble').style.top = (1500 - Math.abs(Math.sin(p * Math.PI * 3)) * 120) + 'px';
+    $('tumble').style.transform = `rotate(${p * 720}deg)`;
+    $('phone0').style.transform = `rotate(${-3 + Math.sin(q(t) * 3) * 1.5}deg)`;
+    typeLines($('t2'), [[T.s2, '…а заявок'], [T.s2 + 0.85, 'всё <span style="color:#ff4d1f">нет</span>']], t);
+  }
+  /* фон героя */
+  const heroOn = t >= T.s3 && t < T.s8;
+  show('hbg', heroOn);
+  $('hero').style.display = t >= T.boom && t < T.s8 ? 'block' : 'none';
+  if (heroOn) {
+    const lit = t >= T.boom;
+    $('hbg').style.background = lit ? '#ff4d1f' : '#0a0a0a';
+    $('rays').style.display = lit ? 'block' : 'none';
+    $('city').style.display = lit ? 'block' : 'none';
+    if (lit) rays($('rays'), t >= T.s5 && t < T.b ? '#c9200a' : '#ff6a3d', t >= T.s5 && t < T.b ? '#ff4d1f' : '#ff4d1f', q(t, 8) * 6);
+    drawBoom(t);
+  }
+  /* S3: текст в темноте */
+  show('t5', (t >= T.s3 && t < T.boom) || (t >= T.s5 && t < T.b));
+  if (t >= T.s3 && t < T.boom) {
+    $('t5').style.top = '820px'; $('t5').style.fontSize = '110px';
+    typeLines($('t5'), [[T.s3, 'Но появился'], [6.9, '…']], t);
+  } else if (t >= T.s5 && t < T.b) {
+    $('t5').style.top = '150px'; $('t5').style.fontSize = '120px';
+    typeLines($('t5'), [[11.75, 'Вооружён'], [12.6, '<span style="color:#ffb000">до зубов</span>']], t);
+  }
+  /* титр ТАРГЕТОЛОГ при взрыве */
+  const titleOn = t >= T.boom && t < T.a + 0.6;
+  show('title', titleOn);
+  if (titleOn) { const p = prog(t, T.boom + 0.05, 0.25); $('title').textContent = 'Таргетолог'; $('title').style.transform = `scale(${2.4 - 1.4 * back(p)}) rotate(-3deg)`; $('title').style.opacity = 1 - prog(t, T.a + 0.3, 0.3); }
+  /* вспышка + тряска */
+  $('flash').style.opacity = t >= T.boom && t < T.boom + 0.2 ? 0.9 * (1 - prog(t, T.boom, 0.2)) : (t >= T.s8 && t < T.s8 + 0.15 ? 0.8 * (1 - prog(t, T.s8, 0.15)) : 0);
+  const shakeAmt = t >= T.boom && t < T.boom + 0.5 ? 26 * (1 - prog(t, T.boom, 0.5)) : (t >= T.s5 && AMMO_T.some(a => t >= a && t < a + 0.12) ? 10 : 0);
+  $('stage').style.transform = shakeAmt ? `translate(${(rnd(Math.floor(t * 30)) - .5) * shakeAmt}px,${(rnd(Math.floor(t * 30) + 3) - .5) * shakeAmt}px)` : '';
+
+  /* герой */
+  if (t >= T.boom && t < T.s8) {
+    await setHead(headFrame(t));
+    const tq = q(t);
+    const enter = back(prog(t, T.boom, 0.35));
+    const bob = Math.sin(tq * 5) * 6;
+    $('hero').style.transform = `translateY(${(1 - enter) * 900 + bob}px)`;
+    // голова: лёгкое покачивание рывками
+    $('headwrap').style.transform = `rotate(${Math.sin(tq * 3.1) * 3}deg)`;
+    // руки
+    let aL = 8 + Math.sin(tq * 4) * 6, aR = -8 - Math.sin(tq * 4 + 1) * 6;
+    if (t >= T.a && t < T.s5) { aL = 20 + Math.sin(tq * 7) * 14; aR = -25 - Math.cos(tq * 6) * 16; }        // жестикулирует
+    if (t >= T.s5 && t < T.b) { aL = 35; aR = -35; }                                                    // поза «бойца»
+    if (t >= T.b && t < T.c) { aR = -150; aL = 15 + Math.sin(tq * 7) * 10; }                             // держит телефон
+    if (t >= T.c) { aL = 12 + Math.sin(tq * 6) * 10; aR = -150 + Math.sin(tq * 5) * 8; }                 // указывает вверх на CTA
+    $('armL').setAttribute('transform', `rotate(${aL} 270 1000)`);
+    $('armR').setAttribute('transform', `rotate(${aR} 810 1000)`);
+    // очки: в S3 и S5, слетают на старте реплик
+    const shadesOn = (t < T.a) || (t >= T.s5 && t < T.b);
+    const off = t >= T.a && t < T.a + 0.35 ? prog(t, T.a, 0.35) : (t >= T.b && t < T.b + 0.35 ? prog(t, T.b, 0.35) : null);
+    $('shades').style.display = shadesOn || off !== null ? 'block' : 'none';
+    $('shades').style.transform = off !== null ? `translate(${off * 300}px,${off * 900}px) rotate(${off * 200}deg)` :
+      (t >= T.s5 && t < T.s5 + 0.3 ? `translateY(${-500 * (1 - ease(prog(t, T.s5, 0.3)))}px)` : '');
+  }
+  drawAmmo(t >= T.s5 && t < T.b ? t : 0);
+  drawPhone(t);
+  if (!(t >= T.b && t < T.c)) $('pop').innerHTML = '';
+
+  /* субтитры актёра */
+  const sub = SUBS.find(s => t >= s[0] && t < s[1]);
+  $('cap').innerHTML = sub ? sub[2] : '';
+  $('cap').style.bottom = t >= T.c ? '230px' : '300px';
+  /* CTA */
+  show('cta', t >= T.c && t < T.s8);
+  if (t >= T.c && t < T.s8) {
+    const p = back(prog(t, T.c, 0.3));
+    $('cta').style.transform = `translateY(${(1 - p) * -700}px) rotate(-1.5deg)`;
+    $('ctab').style.transform = `scale(${1 + 0.05 * Math.sin(t * 9)})`;
+  }
+  show('audit', t >= 18.0 && t < T.s8);
+  if (t >= 18.0) $('audit').style.transform = `rotate(-5deg) scale(${back(prog(t, 18.0, 0.25))})`;
+
+  /* S8 финал */
+  show('s8', t >= T.s8);
+  if (t >= T.s8) {
+    rays($('rays8'), '#1d1d1d', '#111', q(t, 8) * 5);
+    const a = (id, t0) => { const p = prog(t, t0, 0.28); $(id).style.opacity = p > 0 ? 1 : 0; $(id).style.transform = `scale(${1.8 - 0.8 * back(p)})`; };
+    a('e1', T.s8); a('e2', T.s8 + 0.45); a('e3', 21.25); a('e4', 22.3); a('e5', 22.5);
+  }
+};
+</script>
+</body></html>
